@@ -124,7 +124,7 @@ router.put('/update/:id', authenticate, upload.single('profilePhoto'), async (re
     if (userType) user.userType = userType;
 
     // Hash new password if provided
-    if (password) {
+    if (password) {   
       const salt = await bcrypt.genSalt(10);
       user.password = await bcrypt.hash(password, salt);
     }
